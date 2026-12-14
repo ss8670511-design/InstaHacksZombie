@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IG Ultimate Tool v4.2</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            border: 1px solid #00ff41;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+        h1 {
+            font-size: 22px;
+            text-transform: uppercase;
+            border-bottom: 1px dashed #00ff41;
+            padding-bottom: 10px;
+        }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .opt-btn {
+            background: #111;
+            color: #00ff41;
+            border: 1px solid #00ff41;
+            padding: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: 0.2s;
+        }
+        .opt-btn:hover {
+            background: #00ff41;
+            color: #000;
+        }
+        #status-msg {
+            color: #ffeb3b;
+            font-weight: bold;
+            min-height: 24px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .big-btn {
+            background: #e1306c;
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 8px;
+            width: 100%;
+            box-shadow: 0 0 15px rgba(225, 48, 108, 0.6);
+            text-transform: uppercase;
+        }
+        .big-btn:hover {
+            background: #c1275b;
+        }
+        /* Page 2 Styling */
+        #page2, #prank-screen {
+            display: none;
+        }
+        input[type="text"] {
+            width: 85%;
+            padding: 12px;
+            margin: 15px 0;
+            background: #111;
+            border: 1px solid #00ff41;
+            color: #fff;
+            font-size: 16px;
+            border-radius: 5px;
+            text-align: center;
+        }
+        .bypass-btn {
+            background-color: #d32f2f; /* Red initially */
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .bypass-active {
+            background-color: #2e7d32 !important; /* Turns Green */
+            box-shadow: 0 0 12px #00ff41;
+        }
+        #show-pass-btn {
+            display: none;
+            margin: 20px auto 0;
+            background: #ff9800;
+            color: #000;
+            border: none;
+            padding: 14px 28px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            animation: pulse 1s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        /* Prank Reveal Screen */
+        .prank-text {
+            color: #ff3b3b;
+            font-size: 24px;
+            font-weight: bold;
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+        .swag-box {
+            display: none;
+            margin-top: 25px;
+            padding: 15px;
+            border: 2px solid #00ff41;
+            background: #111;
+            border-radius: 8px;
+        }
+        .dev-title {
+            font-size: 26px;
+            color: #00ff41;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .swag-quote {
+            color: #fff;
+            font-style: italic;
+            margin-top: 10px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1>IG Server Tool v4.2</h1>
+        <div id="status-msg">Select a module to initialize...</div>
+
+        <div class="options-grid">
+            <button class="opt-btn" onclick="unlockFeature()">2FA Bypass</button>
+            <button class="opt-btn" onclick="unlockFeature()">Private Account Viewer</button>
+            <button class="opt-btn" onclick="unlockFeature()">Auto Password Finder</button>
+            <button class="opt-btn" onclick="unlockFeature()">Database Extractor</button>
+            <button class="opt-btn" onclick="unlockFeature()">Session Hijacker</button>
+            <button class="opt-btn" onclick="unlockFeature()">OTP Sniffer</button>
+        </div>
+
+        <button class="big-btn" onclick="openPage2()">Start Accessing Someone's Account</button>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2">
+        <h1>Target Account Setup</h1>
+        <p>Enter Target Instagram Username:</p>
+        <input type="text" id="username-input" placeholder="@username" oninput="checkInput()">
+        <br>
+        <button id="bypass-btn" class="bypass-btn" onclick="toggleBypass()">Apply Bypass: OFF</button>
+        <br>
+        <button id="show-pass-btn" onclick="triggerPrank()">SHOW PASSWORD</button>
+    </div>
+
+    <!-- PRANK REVEAL PAGE -->
+    <div id="prank-screen">
+        <div id="first-msg" class="prank-text">
+            KYA RE, ID ACCESS KAREGA?! 😂<br>
+            PEHLI FURSAT MEIN NIKAL! 🚪💨
+        </div>
+
+        <div id="second-msg" class="swag-box">
+            <div class="prank-text" style="font-size: 20px; color: #ffeb3b; margin-bottom: 15px;">
+                PRANK HO GAYA BHAI! 😎
+            </div>
+            <div class="dev-title">DEVELOPED BY PRAKHAR</div>
+            <div class="swag-quote">
+                "Level sabke niklenge, par niklenge uske jo khada rahega! 🔥👑"
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let bypassOn = false;
+
+    function unlockFeature() {
+        const status = document.getElementById("status-msg");
+        status.innerText = "✅ Unlocked by Developer!";
+    }
+
+    function openPage2() {
+        document.getElementById("page1").style.display = "none";
+        document.getElementById("page2").style.display = "block";
+    }
+
+    function toggleBypass() {
+        const btn = document.getElementById("bypass-btn");
+        bypassOn = !bypassOn;
+        if (bypassOn) {
+            btn.classList.add("bypass-active");
+            btn.innerText = "Apply Bypass: ON";
+        } else {
+            btn.classList.remove("bypass-active");
+            btn.innerText = "Apply Bypass: OFF";
+        }
+        checkInput();
+    }
+
+    function checkInput() {
+        const userVal = document.getElementById("username-input").value.trim();
+        const showBtn = document.getElementById("show-pass-btn");
+        if (userVal.length > 0 && bypassOn) {
+            showBtn.style.display = "block";
+        } else {
+            showBtn.style.display = "none";
+        }
+    }
+
+    function triggerPrank() {
+        document.getElementById("page2").style.display = "none";
+        document.getElementById("prank-screen").style.display = "block";
+
+        // 10 second baad second message aur Developer credit dikhega
+        setTimeout(function() {
+            document.getElementById("second-msg").style.display = "block";
+        }, 10000);
+    }
+</script>
+
+</body>
+</html>
